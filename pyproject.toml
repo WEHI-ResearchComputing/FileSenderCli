@@ -61,5 +61,4 @@ dev = [
     "jupyter",
     "notebook<7",
     "nbconvert",
-    "jupyter_contrib_nbextensions",
 ]
