@@ -11,7 +11,7 @@ jobs:
         with:
           python-version: 3.12
       - name: Install dependencies
-        run: uv sync --dev
+        run: uv sync --group lint
       - name: Ruff checks
         run: uv run ruff check .
       - name: Ruff format check
@@ -22,6 +22,9 @@ jobs:
     strategy:
       matrix:
         python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+        include:
+          - python-version: "3.14"
+            docs: true
 
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -29,7 +32,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install dependencies
-        run: uv sync --dev
+        run: uv sync --group test --group lint
       - name: Pyright type check
         # Don't fail on errors yet
         run: uv run pyright filesender || true
@@ -37,3 +40,8 @@ jobs:
         run: uv run pytest
       - name: Test CLI help
         run: filesender --help
+      - name: Build docs
+        if: matrix.docs
+        # Only build docs for Python 3.14
+        # Currently docs are broken on 3.15
+        run: uv run --group docs mkdocs build

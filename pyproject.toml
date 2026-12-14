@@ -43,11 +43,16 @@ reportUnknownMemberType = false
 reportUnknownVariableType = false
 
 [dependency-groups]
-dev = [
-    "pyright>=1.1.410",
-    "ruff>=0.15.15",
+test = [
     "pytest",
     "pytest_asyncio",
+]
+lint = [
+    "ruff>=0.15.15",
+    "black",
+    "pyright>=1.1.410",
+]
+docs = [
     "mkdocs",
     "mkdocs-material",
     "mkdocstrings[python]",
@@ -55,7 +60,6 @@ dev = [
     "mkdocs-jupyter",
     "pymdown-extensions",
     "pygments",
-    "black",
     "seaborn",
     "pandas",
     "jupyter",
