@@ -39,7 +39,7 @@ jobs:
       - name: Tests
         run: uv run pytest
       - name: Test CLI help
-        run: filesender --help
+        run: uv run filesender --help
       - name: Build docs
         if: matrix.docs
         # Only build docs for Python 3.14
